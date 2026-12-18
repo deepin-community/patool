@@ -11,6 +11,7 @@ override_dh_clean:
 
 # do not run test suite when building
 override_dh_auto_test:
+	python3 -m pytest tests/test_*
 
 override_dh_installchangelogs:
 # install custom changelog

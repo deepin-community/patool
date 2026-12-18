@@ -1,12 +1,12 @@
 PATOOL(1)               General Commands Manual              PATOOL(1)
 
 NAME
-       patool - portable archive file manager
+       patool - portable archive file manager for the command line
 
 SYNOPSIS
         patool         [global-options]        (list|test|extract|cre‐
-       ate|diff|search|repack|formats) [command-options]  <command-ar‐
-       guments>...
+       ate|diff|search|repack|formats|version) [command-options] [com‐
+       mand-arguments]...
 
 DESCRIPTION
        Various  archive  formats  can  be  created, extracted, tested,
@@ -23,14 +23,15 @@ DESCRIPTION
        (.Z), CPIO (.cpio), DEB (.deb), DMS (.dms), FLAC (.flac),  GZIP
        (.gz),  ISO (.iso), LRZIP (.lrz), LZH (.lha, .lzh), LZIP (.lz),
        LZMA (.lzma), LZOP (.lzo), RPM (.rpm), RAR (.rar,  .cbr),  RZIP
-       (.rz), SHN (.shn), TAR (.tar, .cbt), XZ (.xz), ZIP (.zip, .jar,
-       .cbz), ZOO (.zoo), ZPAQ (.zpaq) and  ZSTANDARD  (.zst)  archive
-       formats.
+       (.rz),  SHN (.shn), TAR (.tar, .cbt), UDF (.udf), XZ (.xz), ZIP
+       (.zip, .jar, .cbz), ZOO  (.zoo),  ZPAQ  (.zpaq)  and  ZSTANDARD
+       (.zst) archive formats.
        It  relies  on helper applications to handle those archive for‐
        mats (for example xz for XZ (.xz) archives).
 
-       The archive formats TAR, ZIP, BZIP2 and GZIP are supported  na‐
-       tively and do not require helper applications to be installed.
+       The archive formats BZIP2, GZIP, TAR, XZ and ZIP are  supported
+       natively  and  do  not  require  helper  applications to be in‐
+       stalled.
 
 EXAMPLES
          patool extract archive.zip otherarchive.rar
@@ -43,9 +44,15 @@ EXAMPLES
 
 GLOBAL OPTIONS
        -v, --verbose
-              Display  more  info  about what patool does, and display
+              Display more info about what patool  does,  and  display
               the output of helper applications. Can be given multiple
               times to increase the output even more.
+
+       -q, --quiet
+              Work quietly, exept on  commands  formats  and  version,
+              which  still  print  their output. Conflicts with --ver‐
+              bose.  If given twice suppresses error output  from  ar‐
+              chive commands.
 
        --non-interactive
               Try  to prevent any interactive user input (i.e. prompt‐
@@ -125,15 +132,17 @@ COMMANDS
    search
        patool search <pattern> <archive>
 
-       Search in archive contents for given pattern using the  grep(1)
-       program.   The grep options used are -r; additional options can
-       be supplied with the GREP_OPTIONS environment variable.
+       Unpack the given archive in a temporary directory and search in
+       archive  contents  for given pattern using the grep(1) program.
+       The grep options used are -r; additional options  can  be  sup‐
+       plied with the GREP_OPTIONS environment variable.
 
    repack
        patool repack <archive> <archive_new>
 
-       Repackage archive to a different  format.  The  target  archive
-       format is determined by the file extension of archive_new.
+       Extract  and  re-compress  archive  to a different format.  The
+       target archive format is determined by the  file  extension  of
+       archive_new.
 
    formats
        patool formats
@@ -165,6 +174,6 @@ AUTHOR
        Bastian Kleineidam <bastian.kleineidam@web.de>
 
 COPYRIGHT
-       Copyright © 2010-2023 Bastian Kleineidam
+       Copyright © 2010-2024 Bastian Kleineidam
 
-patool                         July 2013                     PATOOL(1)
+patool                       October 2024                    PATOOL(1)

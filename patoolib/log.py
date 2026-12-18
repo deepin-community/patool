@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # Copyright (C) 2010-2023 Bastian Kleineidam
 #
 # This program is free software: you can redistribute it and/or modify
@@ -14,15 +13,19 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <http://www.gnu.org/licenses/>.
 """Logging functions."""
+
 import os
 import sys
 import time
+import locale
 import logging
+import platform
 from . import configuration
 
 
 # the global logging.Logger object, initialized by init_logging()
 logger = None
+default_encoding = locale.getpreferredencoding()
 
 
 def init_logging(stream=sys.stderr):
@@ -38,19 +41,24 @@ def init_logging(stream=sys.stderr):
     logger.setLevel(logging.INFO)
 
 
-def encode_safe(*args, encoding=sys.stderr.encoding):
+def encode_safe(*args, encoding=default_encoding):
     """Replacing unknown characters in args for the given encoding.
     @return: a space-separated string that will not have encoding errors
-    with the given encoding"""
-    return " ".join([
-        str(arg).encode(encoding, errors="replace").decode()
-        for arg in args
-    ])
+    with the given encoding
+    """
+    return " ".join(
+        [str(arg).encode(encoding, errors="replace").decode(encoding) for arg in args]
+    )
 
 
 def log_error(msg):
     """Log error message."""
     logger.error(encode_safe(msg))
+
+
+def log_warning(msg):
+    """Log warning message."""
+    logger.warning(encode_safe(msg))
 
 
 def log_info(msg):
@@ -64,12 +72,13 @@ EnvKeys = ("LANGUAGE", "LC_ALL", "LC_CTYPE", "LANG")
 
 def log_internal_error():
     """Print internal error message."""
-    now = strtime(time.time())
-    env = os.linesep.join([f"{key}={os.getenv(key)!r}"
-                           for key in EnvKeys
-                           if os.getenv(key) is not None])
-    logger.exception(encode_safe(
-f"""********** Oops, I did it again. *************
+    now = time.localtime()
+    env = os.linesep.join(
+        [f"{key}={os.getenv(key)!r}" for key in EnvKeys if os.getenv(key) is not None]
+    )
+    logger.exception(
+        encode_safe(
+            f"""********** Oops, I did it again. *************
 
 You have found an internal error in {configuration.AppName}.
 Please write a bug report at
@@ -82,28 +91,20 @@ I can work with ;) .
 
 {configuration.App}
 Python {sys.version} on {sys.platform}
-Local time: {now}
+Platform: {platform.platform()}
+Local time: {strtime(now)}
 sys.orig_argv: {sys.orig_argv}
 Environment:
 {env}
 ******** {configuration.AppName} internal error, over and out ********
-"""))
+"""
+        )
+    )
 
 
 def strtime(t):
     """Return ISO 8601 formatted time."""
-    return time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(t)) + \
-           strtimezone()
-
-
-def strtimezone():
-    """Return timezone info, %z on some platforms, but not supported on all.
-    """
-    if time.daylight:
-        zone = time.altzone
-    else:
-        zone = time.timezone
-    return "%+04d" % (-zone//3600)
+    return time.strftime("%Y-%m-%d %H:%M:%S%z", t)
 
 
 init_logging()

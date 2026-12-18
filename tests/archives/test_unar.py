@@ -1,5 +1,4 @@
-# -*- coding: utf-8 -*-
-# Copyright (C) 2023 Bastian Kleineidam
+# Copyright (C) 2023-2024 Bastian Kleineidam
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -13,15 +12,20 @@
 #
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <http://www.gnu.org/licenses/>.
+"""Test the unar program"""
+
 from . import ArchiveTest, Content
 from .. import needs_program
 
+
 class TestUnar(ArchiveTest):
+    """Test class for the unar program"""
 
     program = 'unar'
 
     @needs_program(program)
     def test_unar(self):
+        """Extract different archives."""
         self.archive_extract(self.filename + '.rar')
         self.archive_extract(self.filename + '.zip')
         self.archive_extract(self.filename + ' .7z')
@@ -40,6 +44,7 @@ class TestUnar(ArchiveTest):
     @needs_program('file')
     @needs_program(program)
     def test_unar_file(self):
+        """Extract renamed different archives."""
         self.archive_extract(self.filename + '.rar.foo')
         self.archive_extract(self.filename + '.7z.foo')
         self.archive_extract(self.filename + '.tar.foo')
@@ -52,3 +57,15 @@ class TestUnar(ArchiveTest):
         self.archive_extract(self.filename + '.cpio.foo')
         self.archive_extract(self.filename + '.txt.Z.foo', check=Content.Singlefile)
         self.archive_extract(self.filename + '.zoo.foo', check=Content.Multifile)
+
+
+class TestUnarPassword(ArchiveTest):
+    """Test class for the unar program with password protected archives"""
+
+    program = 'unar'
+    password = 'thereisnotry'
+
+    @needs_program(program)
+    def test_unar(self):
+        """Run archive commands with password protected archives for unar."""
+        self.archive_extract('p.zip')

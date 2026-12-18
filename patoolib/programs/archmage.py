@@ -1,5 +1,4 @@
-# -*- coding: utf-8 -*-
-# Copyright (C) 2012-2015 Bastian Kleineidam
+# Copyright (C) 2012-2023 Bastian Kleineidam
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -14,11 +13,12 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <http://www.gnu.org/licenses/>.
 """Archive commands for the archmage program."""
+
 import os
 from .. import fileutil
 
 
-def extract_chm (archive, compression, cmd, verbosity, interactive, outdir):
+def extract_chm(archive, compression, cmd, verbosity, interactive, outdir):
     """Extract a CHM archive."""
     # archmage can only extract in non-existing directories
     # so a nice dirname is created
@@ -27,6 +27,6 @@ def extract_chm (archive, compression, cmd, verbosity, interactive, outdir):
     return [cmd, '-x', os.path.abspath(archive), outfile]
 
 
-def test_chm (archive, compression, cmd, verbosity, interactive):
+def test_chm(archive, compression, cmd, verbosity, interactive):
     """Test a CHM archive."""
     return [cmd, '-d', os.path.abspath(archive)]

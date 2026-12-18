@@ -16,7 +16,7 @@ APE (.ape), AR (.a), ARC (.arc), ARJ (.arj), BZIP2 (.bz2), BZIP3 (.bz3),
 CAB (.cab), CHM (.chm), COMPRESS (.Z), CPIO (.cpio), DEB (.deb), DMS (.dms),
 FLAC (.flac), GZIP (.gz), ISO (.iso), LRZIP (.lrz), LZH (.lha, .lzh),
 LZIP (.lz), LZMA (.lzma), LZOP (.lzo), RPM (.rpm), RAR (.rar, .cbr),
-RZIP (.rz), SHN (.shn), TAR (.tar, .cbt), XZ (.xz),
+RZIP (.rz), SHN (.shn), TAR (.tar, .cbt), UDF (.udf), XZ (.xz),
 ZIP (.zip, .jar, .cbz), ZOO (.zoo) and ZSTANDARD (.zst) archive formats.
 
 It relies on helper applications to handle those archive formats
@@ -65,7 +65,7 @@ API
 You can use patool functions from other Python applications.
 Log output will be on sys.stdout and sys.stderr.
 On errors, `PatoolError` will be raised.
-Note that extra options such as password input or customization
+Note that extra options or customization
 for specific archive programs are not supported.
 
 ```
@@ -80,9 +80,12 @@ patoolib.repack_archive("linux-2.6.33.tar.gz", "linux-2.6.33.tar.bz2")
 patoolib.is_archive("package.deb")
 ```
 
-Test suite status
-------------------
-Patool has extensive unit tests to ensure the code quality.
+See https://wummel.github.io/patool/ for detailed API documentation.
+
+Test suite
+-----------
+Patool has [extensive unit tests](https://github.com/wummel/patool/tree/master/tests) to ensure the code quality.
+The tests are run on each commit by a github runner.
 
 
 Bash completion
