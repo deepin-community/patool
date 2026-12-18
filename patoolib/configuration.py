@@ -1,18 +1,16 @@
 # Copyright (C) 2013-2023 Bastian Kleineidam
-"""
-Define basic configuration data like version or application name.
-"""
-AppName = "patool"
-Version = "2.0.0"
-MyName = "Bastian Kleineidam"
-MyEmail = "bastian.kleineidam@web.de"
+"""Define basic configuration data like version or application name."""
 
-#ReleaseDate = configdata.release_date
-App = AppName+" "+Version
-Author = MyName
-AuthorEmail = MyEmail
-Copyright = "Copyright (C) 2004-2023 " + Author
-Url = "https://github.com/wummel/patool"
-SupportUrl = "https://github.com/wummel/patool/issues/"
-License = "GPL-3"
-Description = "portable archive file manager"
+AppName: str = "patool"
+Version: str = "4.0.0"
+MyName: str = "Bastian Kleineidam"
+MyEmail: str = "bastian.kleineidam@web.de"
+
+App: str = AppName + " " + Version
+Author: str = MyName
+AuthorEmail: str = MyEmail
+Copyright: str = "Copyright (C) 2004-2023 " + Author
+Url: str = "https://github.com/wummel/patool"
+SupportUrl: str = "https://github.com/wummel/patool/issues/"
+License: str = "GPL-3"
+Description: str = "portable archive file manager"

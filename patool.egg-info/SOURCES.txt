@@ -5,10 +5,10 @@ README.md
 pyproject.toml
 setup.cfg
 setup.py
-doc/README.txt
+doc/api.md
 doc/changelog.txt
-doc/development.txt
-doc/install.txt
+doc/development.md
+doc/install.md
 doc/patool.1
 doc/patool.txt
 doc/icon/Makefile
@@ -19,6 +19,7 @@ patool.egg-info/PKG-INFO
 patool.egg-info/SOURCES.txt
 patool.egg-info/dependency_links.txt
 patool.egg-info/entry_points.txt
+patool.egg-info/requires.txt
 patool.egg-info/top_level.txt
 patoolib/__init__.py
 patoolib/cli.py
@@ -61,6 +62,8 @@ patoolib/programs/nomarch.py
 patoolib/programs/p7azip.py
 patoolib/programs/p7rzip.py
 patoolib/programs/p7zip.py
+patoolib/programs/p7zz.py
+patoolib/programs/p7zzs.py
 patoolib/programs/pbzip2.py
 patoolib/programs/pdlzip.py
 patoolib/programs/pigz.py
@@ -95,6 +98,7 @@ patoolib/programs/zopfli.py
 patoolib/programs/zpaq.py
 patoolib/programs/zstd.py
 tests/__init__.py
+tests/test_cli.py
 tests/test_config.py
 tests/test_create.py
 tests/test_diff.py
@@ -113,6 +117,8 @@ tests/archives/__init__.py
 tests/archives/test_7z.py
 tests/archives/test_7za.py
 tests/archives/test_7zr.py
+tests/archives/test_7zz.py
+tests/archives/test_7zzs.py
 tests/archives/test_ar.py
 tests/archives/test_arc.py
 tests/archives/test_archmage.py
@@ -189,6 +195,7 @@ tests/data/p.zip
 tests/data/p.zip.foo
 tests/data/t .7z
 tests/data/t .cb7
+tests/data/t.7z.001
 tests/data/t.7z.foo
 tests/data/t.ace
 tests/data/t.ace.foo
@@ -293,8 +300,11 @@ tests/data/t.txt.xz
 tests/data/t.txt.xz.foo
 tests/data/t.txt.zst
 tests/data/t.txt.zst.foo
+tests/data/t.udf
 tests/data/t.vhd
 tests/data/t.wav
+tests/data/t.wim
+tests/data/t.wim.foo
 tests/data/t.zip
 tests/data/t.zip.foo
 tests/data/t.zoo

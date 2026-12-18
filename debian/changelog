@@ -1,3 +1,41 @@
+patool (4.0.0-1+deb13u1) trixie; urgency=medium
+
+  * Fix CVE-2026-29509: a path traversal vulnerability in the
+    safe_extract() function. d/patches/CVE-2026-29509.patch
+
+ -- Abhijith PA <abhijith@debian.org>  Tue, 07 Jul 2026 11:38:59 +0530
+
+patool (4.0.0-1) unstable; urgency=medium
+
+  * New upstream release.
+
+ -- Abhijith PA <abhijith@debian.org>  Fri, 21 Mar 2025 11:12:05 +0530
+
+patool (3.1.3-1) unstable; urgency=medium
+
+  * New upstream release.
+
+ -- Abhijith PA <abhijith@debian.org>  Mon, 24 Feb 2025 15:41:12 +0530
+
+patool (3.1.0-2) unstable; urgency=medium
+
+  * Source only upload for migration to testing
+
+ -- Abhijith PA <abhijith@debian.org>  Tue, 11 Feb 2025 13:01:28 +0530
+
+patool (3.1.0-1) unstable; urgency=medium
+
+  * New upstream release.
+  * Delete 01-skip-a-test-in-isoinfo.patch . We only run patool test.
+  * d/rules: Disable archive/ tests. Only run patool test
+  * d/control:
+    + Add python3-pytest to Build-depends.
+    + Bump Standards-Version to 4.7.0
+    + Use 7zip instead of P7zip-full in `Suggests` (Closes: #1063594)
+  * d/watch: upgrade version to 4.
+
+ -- Abhijith PA <abhijith@debian.org>  Wed, 05 Feb 2025 16:24:03 +0530
+
 patool (2.0.0-2) unstable; urgency=medium
 
   * Remove upstream tests/ in autopkgtest

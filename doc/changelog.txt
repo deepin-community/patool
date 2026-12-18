@@ -1,3 +1,115 @@
+4.0.0 (released 28.02.2025)
+  * Detect and use archive programs from Peazip installations.
+    Closes: GH bug #51
+  * Require Python >= 3.11
+
+3.1.3 (released 15.02.2025)
+  * Expand rar detection logic to all 7zip programs
+    Thanks Alfred Wingate for the patch!
+  * Detect if 7zip programs support COMPRESS (.Z) archives, since 7za 24.09 does not support it anymore.
+    This fixes test errors on newer Ubuntu systems.
+
+3.1.2 (released 14.02.2025)
+  * Add workaround for an error using uv publish.
+
+3.1.1 (released 14.02.2025)
+  * Improved RAR support detection for the 7-Zip archiver.
+    Closes: GH bug #175, #176
+  * Enable file(1) detection of ALZ archives, and improved handling of RAR detection for file 5.46.
+    Thanks Alfred Wingate for the patches!
+
+3.1.0 (released 19.11.2024)
+  * Added support for UDF (.udf) archives with 7z.
+    Closes: GH bug #80
+  * The options --quiet and --verbose are now mutually exclusive options.
+  * When --quiet is given twice, output on stderr from archive commands is 
+    suppressed. When using the API functions, set verbosity to -2.
+
+3.0.3 (released 04.11.2024)
+  * Fix UnicodeDecode errors when logging, especially on windows systems.
+    Closes: GH bug #170
+  * Added support for WIM (windows image) archives with 7z.
+  * If the MIME database cannot detect the file type, check again with a lowercase filenanme extension.
+  * Use 7z option -aou to rename files when extracting instead of overwriting them.
+  * Use rar option -or to rename files when extracting instead of overwriting them.
+  * Use rar option -kb to keep files when extracting broken RAR archives.
+
+3.0.2 (released 21.10.2024)
+  * When running in verbose mode (-vv), print mime and compression info.
+  * Use official github command line client "gh" for releases.
+  * Added type annotations.
+
+3.0.1 (released 06.10.2024)
+  * Use more uv command to replace other build tools, ie. twine.
+  * Add new --quiet option to suppress command output.
+  * Document that Windows needs a file program to be able to determine file types without extensions.
+    Closes: GH bug #152
+
+3.0.0 (released 25.09.2024)
+  * When a program does not support a compression type, try to find other programs instead of failing.
+    This changes some library functions which are not part of the official API, but might be used by
+    other programs, hence the major version upgrade.
+    Thanks to github user benjaminwinger for the idea and initial patch!
+    Closes: GH bug #87
+  * Better detection for tar programs which compression is supported.
+    Closes: GH bug #86
+  * The Python module "tarfile" supports LZMA and XZ compressed archives.
+    Added tests for these archive formats (.tar.lzma and .tar.xz).
+  * Do not print program output when running with verbosity=-1.
+    Closes: GH bug #157
+
+
+2.4.0 (released 21.08.2024)
+  * Document that patool extracts the archive for the search and repack commands.
+    Closes: GH bug #154
+  * Add supported_formats() API function listing supported formats and operations
+    for each format.
+    Idea and patch by github user nohr-ai, thanks!
+
+
+2.3.0 (released 26.06.2024)
+  * Add linting check to github workflow CI.
+    Idea and patch by sorairolake, thanks!
+  * Format the python code with ruff, and
+    add a check to github workflow CI.
+    Idea and initial patch by sorairolake, thanks!
+    Closes: GH bug #151
+  * Support tar --zstd for extracting TAR archives compressed with ZSTANDARD.
+    Closes: GH bug #162
+  * Use locale.getpreferredencoding() instead of sys.stderr.encoding for
+    logging output encoding.
+    Closes: GH bug #158
+
+
+2.2.0 (released 14.02.2024)
+
+* Improved detection when running under pythonw.exe.
+  Also fixes the output problems on Windows systems.
+  Closes: GH bug #147, #142
+* Document API functions.
+
+
+2.1.1 (released 26.01.2024)
+
+* Added support for 7zz and 7zzs programs from the Linux-specific release
+  of 7-Zip.
+  Closes: GH bug #145
+
+
+2.1.0 (released 17.01.2024)
+
+* Document all functions and modules, and add linting rule for it.
+* Remove spaces between function and argument list
+  Closes: GH bug #100
+* Log warnings when subprocesses in utility functions return errors
+  that are ignored.
+* Fix a TypeError when using unar with passwords.
+  Thanks to Kevin Matt for the patch.
+  Closes: GH bug #144
+* Catch errors when using file --uncompress on system which do not support this.
+  Closes: GH bug #141
+
+
 2.0.0 (released 14.11.2023)
 
 * Require Python >= 3.10

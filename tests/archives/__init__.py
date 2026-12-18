@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 # Copyright (C) 2010-2023 Bastian Kleineidam
 #
 # This program is free software: you can redistribute it and/or modify
@@ -13,6 +12,8 @@
 #
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <http://www.gnu.org/licenses/>.
+"""Basic archive test utility functions."""
+
 import unittest
 import os
 import patoolib
@@ -20,6 +21,7 @@ from .. import basedir, datadir
 
 # All text files have '42' as content.
 TextFileContent = '42'
+
 
 class Content:
     """The test archives have one of several set of content files.
@@ -43,7 +45,7 @@ class Content:
     Multifile = 'multifile'
 
 
-class ArchiveTest (unittest.TestCase):
+class ArchiveTest(unittest.TestCase):
     """Helper class for archive tests, handling one commandline program."""
 
     # set program to use for archive handling in subclass
@@ -52,10 +54,13 @@ class ArchiveTest (unittest.TestCase):
     password = None
     # default archive basename to check
     filename = 't'
+    # verbosity levels in decreasing order, so that failing tests have maximum verbosity
+    verbosity_levels = (2, 1, 0, -1, -2)
 
-    def archive_commands (self, filename, **kwargs):
+    def archive_commands(self, filename, **kwargs):
         """Run archive commands list, test, extract and create.
-        All keyword arguments are delegated to the create test function."""
+        All keyword arguments are delegated to the create test function.
+        """
         self.archive_list(filename)
         if not kwargs.get('skip_test'):
             self.archive_test(filename)
@@ -66,19 +71,30 @@ class ArchiveTest (unittest.TestCase):
     def archive_extract(self, filename, check=Content.Recursive):
         """Test archive extraction."""
         archive = os.path.join(datadir, filename)
-        self.assertTrue(os.path.isabs(archive), f"archive path is not absolute: {archive!r}")
+        self.assertTrue(
+            os.path.isabs(archive), f"archive path is not absolute: {archive!r}"
+        )
         self._archive_extract(archive, check)
         # archive name relative to tmpdir
-        relarchive = os.path.join("..", archive[len(basedir)+1:])
+        relarchive = os.path.join("..", archive[len(basedir) + 1 :])
         self._archive_extract(relarchive, check, verbosity=1)
 
     def _archive_extract(self, archive, check, verbosity=0):
+        """Extract an archive into a temporary directory and check its
+        contents.
+        """
         # create a temporary directory for extraction
         tmpdir = patoolib.fileutil.tmpdir(dir=basedir, prefix="test_")
         try:
             olddir = patoolib.fileutil.chdir(tmpdir)
             try:
-                output = patoolib.extract_archive(archive, program=self.program, verbosity=verbosity, interactive=False, password=self.password)
+                output = patoolib.extract_archive(
+                    archive,
+                    program=self.program,
+                    verbosity=verbosity,
+                    interactive=False,
+                    password=self.password,
+                )
                 if check:
                     self.check_extracted_archive(archive, output, check)
             finally:
@@ -88,6 +104,7 @@ class ArchiveTest (unittest.TestCase):
             patoolib.fileutil.rmtree(tmpdir)
 
     def check_extracted_archive(self, archive, output, check):
+        """Check contents of an extracted archive"""
         if check == Content.Recursive:
             # outdir is the 't' directory of the archive
             self.assertEqual(output, 't')
@@ -110,28 +127,40 @@ class ArchiveTest (unittest.TestCase):
             return patoolib.fileutil.stripext(os.path.basename(archive))
         return "t.txt"
 
-    def check_directory (self, dirname, expectedname):
+    def check_directory(self, dirname, expectedname):
         """Check that directory exists."""
         self.assertTrue(os.path.isdir(dirname), dirname)
         self.assertEqual(os.path.basename(dirname), expectedname)
 
-    def check_textfile (self, filename, expectedname):
+    def check_textfile(self, filename, expectedname):
         """Check that filename exists and has the default content."""
         self.assertTrue(os.path.isfile(filename), repr(filename))
         self.assertEqual(os.path.basename(filename), expectedname)
         self.assertEqual(get_filecontent(filename), TextFileContent)
 
-    def archive_list (self, filename):
+    def archive_list(self, filename):
         """Test archive listing."""
         archive = os.path.join(datadir, filename)
-        for verbosity in (-1, 0, 1, 2):
-            patoolib.list_archive(archive, program=self.program, verbosity=verbosity, interactive=False, password=self.password)
+        for verbosity in self.verbosity_levels:
+            patoolib.list_archive(
+                archive,
+                program=self.program,
+                verbosity=verbosity,
+                interactive=False,
+                password=self.password,
+            )
 
-    def archive_test (self, filename):
+    def archive_test(self, filename):
         """Test archive testing."""
         archive = os.path.join(datadir, filename)
-        for verbosity in (-1, 0, 1, 2):
-            patoolib.test_archive(archive, program=self.program, verbosity=verbosity, interactive=False, password=self.password)
+        for verbosity in self.verbosity_levels:
+            patoolib.test_archive(
+                archive,
+                program=self.program,
+                verbosity=verbosity,
+                interactive=False,
+                password=self.password,
+            )
 
     def archive_create(self, archive, srcfiles=None, check=Content.Recursive):
         """Test archive creation."""
@@ -141,20 +170,25 @@ class ArchiveTest (unittest.TestCase):
             elif check == Content.Singlefile:
                 srcfiles = ('t.txt',)
             elif check == Content.Multifile:
-                srcfiles = ('t.txt', 't2.txt',)
+                srcfiles = (
+                    't.txt',
+                    't2.txt',
+                )
             else:
                 raise ValueError('invalid check value {check!r}')
         olddir = patoolib.fileutil.chdir(datadir)
         try:
             # The format and compression arguments are needed for creating
             # archives with unusual file extensions.
-            for verbosity in (-1, 0, 1, 2):
-                self._archive_create(archive, srcfiles, program=self.program, verbosity=verbosity)
+            for verbosity in self.verbosity_levels:
+                self._archive_create(
+                    archive, srcfiles, program=self.program, verbosity=verbosity
+                )
         finally:
             if olddir:
                 os.chdir(olddir)
 
-    def _archive_create (self, archive, srcfiles, program=None, verbosity=0):
+    def _archive_create(self, archive, srcfiles, program=None, verbosity=0):
         """Create archive from filename."""
         for srcfile in srcfiles:
             self.assertFalse(os.path.isabs(srcfile))
@@ -163,8 +197,17 @@ class ArchiveTest (unittest.TestCase):
         tmpdir = patoolib.fileutil.tmpdir(dir=basedir)
         try:
             archive = os.path.join(tmpdir, archive)
-            self.assertTrue(os.path.isabs(archive), f"archive path is not absolute: {archive!r}")
-            patoolib.create_archive(archive, srcfiles, verbosity=verbosity, interactive=False, program=program, password=self.password)
+            self.assertTrue(
+                os.path.isabs(archive), f"archive path is not absolute: {archive!r}"
+            )
+            patoolib.create_archive(
+                archive,
+                srcfiles,
+                verbosity=verbosity,
+                interactive=False,
+                program=program,
+                password=self.password,
+            )
             self.assertTrue(os.path.isfile(archive))
             self.check_created_archive_with_test(archive)
             self.check_created_archive_with_diff(archive, srcfiles)
@@ -172,10 +215,13 @@ class ArchiveTest (unittest.TestCase):
             patoolib.fileutil.rmtree(tmpdir)
 
     def check_created_archive_with_test(self, archive):
+        """Check given archive filename. Some archives need different
+        test programs than the programs who created the archives.
+        """
         command = patoolib.test_archive
         program = self.program
         # special case for programs that cannot test what they create
-        if self.program in ('compress', 'py_gzip'):
+        if self.program in ('compress', 'py_gzip', 'zopfli'):
             program = 'gzip'
         elif self.program == 'py_bz2':
             program = 'bzip2'
@@ -202,7 +248,7 @@ class ArchiveTest (unittest.TestCase):
             return
         program = self.program
         # special case for programs that cannot extract what they create
-        if self.program == 'compress':
+        if self.program in ('compress', 'zopfli'):
             program = 'gzip'
         elif self.program == 'zip':
             program = 'unzip'
@@ -216,7 +262,9 @@ class ArchiveTest (unittest.TestCase):
         try:
             olddir = patoolib.fileutil.chdir(tmpdir)
             try:
-                output = patoolib.extract_archive(archive, program=program, interactive=False, password=self.password)
+                output = patoolib.extract_archive(
+                    archive, program=program, interactive=False, password=self.password
+                )
                 if len(srcfiles) == 1:
                     source = os.path.join(datadir, srcfiles[0])
                     patoolib.util.run_checked([diff, "-urN", source, output])
